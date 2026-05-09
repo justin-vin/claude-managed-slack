@@ -1,9 +1,9 @@
 module.exports = {
   apps: [
     {
-      name: 'claude-slack-agent',
+      name: 'claude-managed-slack',
       script: './dist/app.js',
-      cwd: '/Users/justin/.openclaw/workspace/claude-slack-agent',
+      cwd: process.cwd(),
       instances: 1,
       exec_mode: 'fork',
       autorestart: true,
@@ -12,9 +12,9 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
       },
-      log_file: '/Users/justin/.openclaw/workspace/claude-slack-agent/logs/combined.log',
-      out_file: '/Users/justin/.openclaw/workspace/claude-slack-agent/logs/out.log',
-      error_file: '/Users/justin/.openclaw/workspace/claude-slack-agent/logs/error.log',
+      log_file: './logs/combined.log',
+      out_file: './logs/out.log',
+      error_file: './logs/error.log',
       log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
       merge_logs: false,
       kill_timeout: 5000,
